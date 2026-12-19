@@ -1,0 +1,9 @@
+﻿# Ignore large raw datasets (downloaded via scripts)
+data/*.gz
+data/*.rds
+data/*.RData
+data/*.tsv
+data/*.txt
+.Rhistory
+.RData
+.Rproj.user/
