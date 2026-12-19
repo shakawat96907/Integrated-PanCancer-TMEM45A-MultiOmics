@@ -38,13 +38,13 @@ sc <- st %>% group_by(Cancer) %>% filter(n_distinct(Stage)>=3 & n()>=30) %>% pul
 st_all <- st %>% filter(Cancer %in% sc)
 sig_st_cancers <- st_all %>% group_by(Cancer) %>% summarise(p = kruskal.test(TMEM45A ~ Stage)$p.value, .groups="drop") %>% filter(p < 0.05) %>% pull(Cancer)
 if (length(sig_st_cancers) == 0) sig_st_cancers <- head(sc, 4)
-pC <- ggplot(st_all %>% filter(Cancer %in% sig_st_cancers), aes(Stage, TMEM45A, fill = Stage)) + geom_boxplot(outlier.size = 0.3, alpha = 0.85) + facet_wrap(~Cancer, scales="free_y", nrow=1) + stat_compare_means(method="kruskal.test", label="p.format", label.y.npc=0.92, size=3) + scale_fill_brewer(palette="Set2") + theme_bw(base_size=10) + labs(title="Significant Pathological Stage Associations (AJCC Stage I-IV)", y="Log2(RSEM + 1)", x="") + theme(axis.text.x=element_text(angle=30, hjust=1, face="bold"), strip.text=element_text(face="bold"), plot.title=element_text(face="bold", size=12), legend.position="none")
+pC <- ggplot(st_all %>% filter(Cancer %in% sig_st_cancers), aes(Stage, TMEM45A, fill = Stage)) + geom_boxplot(outlier.size = 0.3, alpha = 0.85) + facet_wrap(~Cancer, scales="free_y", ncol=4) + stat_compare_means(method="kruskal.test", label="p.format", label.y.npc=0.92, size=3) + scale_fill_brewer(palette="Set2") + theme_bw(base_size=10) + labs(title="Significant Pathological Stage Associations (AJCC Stage I-IV)", y="Log2(RSEM + 1)", x="") + theme(axis.text.x=element_text(angle=45, hjust=1, face="bold", size=8.5), strip.text=element_text(face="bold"), plot.title=element_text(face="bold", size=12), legend.position="none")
 
 # COMPILE MAIN FIGURE 2 (A + B + C)
 fig2_compiled <- pA / (pB | pC) + plot_annotation(tag_levels = "A") & theme(plot.tag = element_text(face = "bold", size = 15))
-save_pub(fig2_compiled, "Figure_2", w = 15, h = 11)
+save_pub(fig2_compiled, "Figure_2", w = 16, h = 12.5)
 
 # COMPILE SUPPLEMENTARY FIGURE S1 (All Remaining Pan-Cancer Stage Boxplots)
-figS1_compiled <- ggplot(st_all, aes(Stage, TMEM45A, fill = Stage)) + geom_boxplot(outlier.size = 0.25, alpha = 0.85) + facet_wrap(~Cancer, scales="free_y", ncol=5) + stat_compare_means(method="kruskal.test", label="p.format", label.y.npc=0.92, size=2.8) + scale_fill_brewer(palette="Set2") + theme_bw(base_size=10) + labs(title="Supplementary Figure S1: Pan-Cancer TMEM45A Expression Across All AJCC Stages", y="Log2(RSEM + 1)", x="") + theme(axis.text.x=element_text(angle=30, hjust=1, face="bold"), strip.text=element_text(face="bold"), plot.title=element_text(face="bold", hjust=0.5, size=13), legend.position="none")
+figS1_compiled <- ggplot(st_all, aes(Stage, TMEM45A, fill = Stage)) + geom_boxplot(outlier.size = 0.25, alpha = 0.85) + facet_wrap(~Cancer, scales="free_y", ncol=5) + stat_compare_means(method="kruskal.test", label="p.format", label.y.npc=0.92, size=2.8) + scale_fill_brewer(palette="Set2") + theme_bw(base_size=10) + labs(title="Supplementary Figure S1: Pan-Cancer TMEM45A Expression Across All AJCC Stages", y="Log2(RSEM + 1)", x="") + theme(axis.text.x=element_text(angle=45, hjust=1, face="bold", size=8.5), strip.text=element_text(face="bold"), plot.title=element_text(face="bold", hjust=0.5, size=13), legend.position="none")
 save_pub(figS1_compiled, "Figure_S1", w = 14, h = 10)
 message("=== Compiled Figure_2 & Figure_S1 (1000 DPI) Completed! ===")
