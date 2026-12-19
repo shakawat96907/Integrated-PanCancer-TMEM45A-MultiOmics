@@ -15,9 +15,9 @@ A fully reproducible, terminal-driven pan-cancer multi-omics bioinformatics pipe
 ## Repository Structure
 - `data/` : Raw & processed datasets (ignored in Git via `.gitignore`)
 - `scripts/` : Modular, reproducible R scripts (`01` to `08`)
-- `results/figures_1000dpi/` : Publication-grade 1000 DPI LZW-compressed TIFF figures
-- `results/figures_pdf/` : High-precision vector PDF figure backups
-- `results/tables/` : Statistical summary tables & correlation matrices (CSV)
+- `results/main_figures_1000dpi/` & `results/supp_figures_1000dpi/` : Publication-grade 1000 DPI LZW TIFF figures
+- `results/main_figures_pdf/` & `results/supp_figures_pdf/` : Vector PDF backups
+- `results/main_tables/` & `results/supp_tables/` : Main and supplementary statistical tables (CSV)
 
 ---
 

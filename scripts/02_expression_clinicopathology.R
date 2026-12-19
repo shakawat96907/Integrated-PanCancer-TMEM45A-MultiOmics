@@ -5,14 +5,14 @@
 suppressPackageStartupMessages({ library(data.table); library(dplyr); library(tidyr); library(ggplot2); library(ggpubr); library(patchwork) })
 
 save_pub <- function(p, fn, w = 16, h = 15) {
-  ggsave(paste0("results/figures_1000dpi/", fn, ".tiff"), p, width = w, height = h, units = "in", dpi = 1000, compression = "lzw")
-  ggsave(paste0("results/figures_pdf/", fn, ".pdf"), p, width = w, height = h, units = "in", device = cairo_pdf)
+  ggsave(paste0("results/main_figures_1000dpi/", fn, ".tiff"), p, width = w, height = h, units = "in", dpi = 1000, compression = "lzw")
+  ggsave(paste0("results/main_figures_pdf/", fn, ".pdf"), p, width = w, height = h, units = "in", device = cairo_pdf)
   message("[SAVED HIGH-READABILITY 1000 DPI] ", fn)
 }
 
 df <- readRDS("data/TMEM45A_merged_pancan.rds")
 clin <- fread("data/clin.tsv") %>% as.data.frame(); colnames(clin)[1] <- "Sample"
-stats <- read.csv("results/tables/TableS1_Full_PanCancer_Stats.csv")
+stats <- read.csv("results/supp_tables/TableS1_Full_PanCancer_Stats.csv")
 
 # Panel A: Unpaired Pan-Cancer Expression
 sig_map <- stats %>% mutate(sig = case_when(is.na(P_val)~"", P_val<0.001~"***", P_val<0.01~"**", P_val<0.05~"*", TRUE~"")) %>% select(Cancer, sig)
@@ -78,4 +78,4 @@ fig2_compiled <- pA / pB / pC + plot_layout(heights = c(1.1, 1.05, 1.2)) + plot_
 save_pub(fig2_compiled, "Figure_2", w = 16, h = 15)
 
 figS1_compiled <- ggplot(st_all, aes(Stage, TMEM45A, fill = Stage)) + geom_boxplot(outlier.size = 0.35, alpha = 0.85) + facet_wrap(~Cancer, scales="free_y", ncol=5) + stat_compare_means(method="kruskal.test", label="p.format", label.y.npc=0.95, size=3.8, fontface="bold") + scale_fill_brewer(palette="Set2") + scale_y_continuous(expand = expansion(mult = c(0.05, 0.18))) + theme_bw(base_size=13) + labs(title="Supplementary Figure S1: Pan-Cancer TMEM45A Expression Across All AJCC Stages", y="Log2(RSEM + 1)", x="") + theme(axis.text.x=element_text(angle=40, hjust=1, face="bold", size=11), strip.text=element_text(face="bold", size=12), plot.title=element_text(face="bold", hjust=0.5, size=15), legend.position="none")
-save_pub(figS1_compiled, "Figure_S1", w = 16, h = 12)
+ggsave("results/supp_figures_1000dpi/Figure_S1.tiff", figS1_compiled, width=16, height=12, units="in", dpi=1000, compression="lzw"); ggsave("results/supp_figures_pdf/Figure_S1.pdf", figS1_compiled, width=16, height=12, units="in", device=cairo_pdf)
