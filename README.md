@@ -44,8 +44,14 @@ Integrated-PanCancer-TMEM45A-MultiOmics/
 
 ---
 
-## Author
+## Author & Correspondence
+
 **Md. Shakawat Hossain**  
-Department of Biochemistry and Molecular Biology, Shahjalal University of Science and Technology (SUST), Sylhet, Bangladesh  
-- **GitHub:** `@shakawat96907`  
-- **ORCID:** `0009-0008-5050-2275`
+Department of Biochemistry and Molecular Biology  
+Shahjalal University of Science and Technology (SUST), Sylhet-3114, Bangladesh  
+
+* **Email:** shakawathossain96907@gmail.com  
+* **Portfolio Website:** [shakawat-hossain.netlify.app](https://shakawat-hossain.netlify.app/)  
+* **LinkedIn:** [Md. Shakawat Hossain](https://www.linkedin.com/in/md-shakawat-hossain-372143378/)  
+* **GitHub:** [@shakawat96907](https://github.com)  
+* **ORCID:** [0009-0008-5050-2275](https://orcid.org)  
