@@ -21,18 +21,20 @@ A fully reproducible, terminal-driven pan-cancer multi-omics bioinformatics pipe
 
 ---
 
-## Analysis Pipeline Modules
+## Analysis Pipeline & Exact Deliverables
 
-| Module | Script Name | Analytical Focus | Output |
+| Module | Script Name | Analytical Focus | Output Deliverables |
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | `01_setup_packages.R` | CRAN, Bioconductor & `TCGAplot` environment setup | Environment Check |
-| **Phase 2** | `02_expression_clinicopathology.R` | Pan-cancer differential expression (TCGA/GTEx), Stage & CPTAC | `Fig 1–2`, `Table 1` |
-| **Phase 3** | `03_survival_and_nomogram.R` | 4-endpoint Cox Forest Plot, KM curves, Nomogram & ROC | `Fig 3–4`, `Table 2` |
-| **Phase 4** | `04_geo_external_validation.R` | Independent GEO cohort expression & survival validation | `Fig 5`, `Table 3` |
-| **Phase 5** | `05_methylation_and_genetics.R` | CpG promoter methylation (`cg07907506`), CNV & mutations | `Fig 6–7`, `Table 4` |
-| **Phase 6** | `06_immune_and_immunotherapy.R` | TME infiltration (CIBERSORT/EPIC), Checkpoints & `IMvigor210` | `Fig 8–10`, `Table 5` |
-| **Phase 7** | `07_pathway_network_ferroptosis.R` | Hallmark `ssGSEA`, *TMEM189*–Ferroptosis axis & PPI (`>=0.4`) | `Fig 11–12`, `Table 6` |
-| **Phase 8** | `08_drug_sensitivity_docking.R` | GDSC/CTRP drug sensitivity & AutoDock Vina binding affinity | `Fig 13`, `Table 7` |
+| **Phase 2** | `02_expression_clinicopathology.R` | Pan-cancer expression (TCGA/GTEx), Stage & CPTAC | `Fig 2`, `Fig S1`, `Table 1`, `Table S1` |
+| **Phase 3** | `03_survival_and_nomogram.R` | 4-endpoint Cox Forest Plot, KM curves, Nomogram & ROC | `Fig 3`, `Fig S2`, `Table 2` |
+| **Phase 4** | `04_geo_external_validation.R` | Independent GEO cohorts (`KIRC`/`STAD`) & scRNA-seq | `Fig 4`, `Fig S3`, `Table S2` |
+| **Phase 5** | `05_methylation_and_genetics.R` | CpG methylation (`cg07907506`), CNV & mutations | `Fig 5`, `Fig S3`, `Table S3` |
+| **Phase 6** | `06_immune_and_immunotherapy.R` | TME (CIBERSORT/EPIC), Checkpoints, TMB/MSI & `IMvigor210` | `Fig 6–8`, `Fig S4`, `Table S4` |
+| **Phase 7** | `07_pathway_network_ferroptosis.R` | Hallmark `ssGSEA`, *TMEM189*–Ferroptosis & PPI (`>=0.4`) | `Fig 9–10`, `Fig S5`, `Table S5–S6` |
+| **Phase 8** | `08_drug_sensitivity_docking.R` | GDSC/CTRP sensitivity & AutoDock Vina 3D docking | `Fig 11`, `Fig S5`, `Table 3` |
+
+> **Note on Schematics & Totals:** `Fig 1` (Study Workflow) and `Fig 12` (Mechanistic Model) are vector schematics created separately, completing **12 Main Figures**, **3 Main Tables**, **5 Supplementary Figures**, and **6 Supplementary Tables**.
 
 ---
 
