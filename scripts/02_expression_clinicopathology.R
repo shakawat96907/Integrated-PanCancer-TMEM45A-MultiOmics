@@ -5,14 +5,14 @@
 suppressPackageStartupMessages({ library(data.table); library(dplyr); library(tidyr); library(ggplot2); library(ggpubr); library(patchwork) })
 
 save_pub <- function(p, fn, w = 16, h = 15) {
-  ggsave(paste0("results/main_figures_1000dpi/", fn, ".tiff"), p, width = w, height = h, units = "in", dpi = 1000, compression = "lzw")
-  ggsave(paste0("results/main_figures_pdf/", fn, ".pdf"), p, width = w, height = h, units = "in", device = cairo_pdf)
+  ggsave(paste0("results/01_main_figures_1000dpi/", fn, ".tiff"), p, width = w, height = h, units = "in", dpi = 1000, compression = "lzw")
+  ggsave(paste0("results/02_main_figures_pdf/", fn, ".pdf"), p, width = w, height = h, units = "in", device = cairo_pdf)
   message("[SAVED HIGH-READABILITY 1000 DPI] ", fn)
 }
 
 df <- readRDS("data/TMEM45A_merged_pancan.rds")
 clin <- fread("data/clin.tsv") %>% as.data.frame(); colnames(clin)[1] <- "Sample"
-stats <- read.csv("results/supp_tables/TableS1_Full_PanCancer_Stats.csv")
+stats <- read.csv("results/06_supp_tables/TableS1_Full_PanCancer_Stats.csv")
 
 # Panel A: Unpaired Pan-Cancer Expression
 sig_map <- stats %>% mutate(sig = case_when(is.na(P_val)~"", P_val<0.001~"***", P_val<0.01~"**", P_val<0.05~"*", TRUE~"")) %>% select(Cancer, sig)
